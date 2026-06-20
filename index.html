@@ -3,63 +3,92 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="F2B is an Open Growth System. Build Once. Grow Forever." />
-    <meta property="og:title" content="F2B - Open Growth System" />
-    <meta property="og:description" content="Build Once. Grow Forever." />
+    <meta name="description" content="F2B Open Growth System. Build once. Deploy everywhere. Scale infinitely." />
+    <meta property="og:title" content="F2B Open Growth System" />
+    <meta property="og:description" content="Build once. Deploy everywhere. Scale infinitely." />
     <meta property="og:type" content="website" />
-    <title>F2B - Open Growth System</title>
+    <title>F2B Open Growth System</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main>
-      <section class="hero">
-        <header class="nav" aria-label="Site navigation">
-          <a href="index.html">F2B</a>
-          <nav>
-            <a href="#systems">Systems</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-          </nav>
-        </header>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="F2B home">F2B</a>
+      <nav aria-label="Primary navigation">
+        <a href="#systems">Systems</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
 
+    <main>
+      <section class="hero" id="top">
+        <div class="hero-grid" aria-hidden="true"></div>
         <div class="hero-copy">
-          <p>Open Growth System</p>
-          <h1>Build Once.<br />Grow Forever.</h1>
+          <p class="eyebrow">Open Growth System</p>
+          <h1>F2B Open Growth System</h1>
+          <p class="subtitle">Build once. Deploy everywhere. Scale infinitely.</p>
         </div>
       </section>
 
-      <section class="statement">
-        <p class="eyebrow">Seed → Growth → Variation → Application → Contribution</p>
-        <h2>F2B does not begin with objects. It begins with systems.</h2>
+      <section class="intro">
+        <p class="eyebrow">One prompt to production</p>
+        <h2>A static website system for generating, shipping, and scaling digital surfaces.</h2>
       </section>
 
-      <section class="systems" id="systems" aria-label="F2B systems">
-        <article>
-          <span>GROUND</span>
-          <h3>Build Space.</h3>
-        </article>
-        <article>
-          <span>BOX</span>
-          <h3>Build Function.</h3>
-        </article>
-        <article>
-          <span>WALL</span>
-          <h3>Build Display.</h3>
-        </article>
-        <article>
-          <span>FURNITURE</span>
-          <h3>Complete the System.</h3>
-        </article>
+      <section class="panel-section" id="systems">
+        <div class="section-head">
+          <p class="eyebrow">Systems</p>
+          <h2>Infrastructure for fast, clean publishing.</h2>
+        </div>
+        <div class="panel-grid">
+          <article class="panel">
+            <span>01</span>
+            <h3>Static Site Engine</h3>
+            <p>Generate deploy-ready HTML, CSS, and JavaScript without framework overhead.</p>
+          </article>
+          <article class="panel">
+            <span>02</span>
+            <h3>Auto Deploy Flow</h3>
+            <p>Git push -> Vercel. A direct path from local files to a public URL.</p>
+          </article>
+          <article class="panel">
+            <span>03</span>
+            <h3>Design System</h3>
+            <p>A minimal visual language for consistent pages, sections, and interactions.</p>
+          </article>
+        </div>
       </section>
 
-      <section class="projects" id="projects">
-        <p class="eyebrow">Applications</p>
-        <h2>Systems become spaces, tools, interiors, and future uses.</h2>
+      <section class="panel-section dark" id="projects">
+        <div class="section-head">
+          <p class="eyebrow">Projects</p>
+          <h2>Generated outputs ready for deployment.</h2>
+        </div>
+        <div class="panel-grid">
+          <article class="panel">
+            <span>01</span>
+            <h3>F2B Auto Site</h3>
+            <p>A one-sentence website generation workflow for F2B brand surfaces.</p>
+          </article>
+          <article class="panel">
+            <span>02</span>
+            <h3>Cloudflare Builder</h3>
+            <p>A pure static package designed for Pages upload and instant publishing.</p>
+          </article>
+          <article class="panel">
+            <span>03</span>
+            <h3>Static Generator</h3>
+            <p>A repeatable file structure for clean, portable, no-build websites.</p>
+          </article>
+        </div>
       </section>
 
       <section class="contact" id="contact">
-        <p>A system is never finished.</p>
-        <a href="mailto:hello@f2b.world">Build with F2B</a>
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>GitHub: kaixin20190525</h2>
+        </div>
+        <a class="cta" href="https://github.com/kaixin20190525" target="_blank" rel="noreferrer">Open GitHub</a>
       </section>
     </main>
 

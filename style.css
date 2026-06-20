@@ -1,8 +1,11 @@
 :root {
-  --paper: #f6f4ed;
-  --ink: #11110f;
-  --muted: #77736a;
-  --line: #d9d4ca;
+  --bg: #050505;
+  --fg: #f5f5f0;
+  --muted: #9b9b95;
+  --line: rgba(255, 255, 255, 0.12);
+  --panel: rgba(255, 255, 255, 0.045);
+  --paper: #f4f4ef;
+  --ink: #080808;
 }
 
 * {
@@ -15,8 +18,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--fg);
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
@@ -28,45 +31,78 @@ a {
   text-decoration: none;
 }
 
-.hero {
-  min-height: 100svh;
-  display: grid;
-  align-items: end;
-  padding: 28px;
-  background:
-    radial-gradient(circle at 76% 24%, rgba(17, 17, 15, 0.08), transparent 28%),
-    repeating-linear-gradient(90deg, rgba(17, 17, 15, 0.07) 0 1px, transparent 1px 9vw),
-    var(--paper);
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  color: rgba(245, 245, 240, 0.78);
+  backdrop-filter: blur(18px);
 }
 
-.nav {
-  position: fixed;
-  inset: 24px 28px auto;
-  z-index: 10;
+.brand {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.site-header nav {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: rgba(17, 17, 15, 0.72);
+  gap: 28px;
   font-size: 13px;
 }
 
-.nav nav {
-  display: flex;
-  gap: 28px;
+.site-header a {
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.site-header a:hover {
+  color: #fff;
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  padding: 120px 32px 52px;
+}
+
+.hero::before {
+  position: absolute;
+  inset: -40%;
+  content: "";
+  background:
+    radial-gradient(circle at 58% 36%, rgba(255, 255, 255, 0.16), transparent 23%),
+    radial-gradient(circle at 82% 74%, rgba(255, 255, 255, 0.07), transparent 20%);
+  filter: blur(18px);
+  opacity: 0.7;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 72%, transparent);
 }
 
 .hero-copy {
-  max-width: 1080px;
+  position: relative;
+  max-width: 1180px;
 }
 
-.hero-copy p,
-.eyebrow,
-.systems span {
+.eyebrow {
   margin: 0;
   color: var(--muted);
   font-size: 12px;
   font-weight: 650;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -78,91 +114,167 @@ p {
 }
 
 h1 {
-  margin-top: 16px;
-  font-size: clamp(58px, 10vw, 150px);
-  font-weight: 500;
-  line-height: 0.9;
+  max-width: 1180px;
+  margin-top: 18px;
+  font-size: clamp(64px, 11vw, 168px);
+  font-weight: 560;
+  line-height: 0.88;
 }
 
-.statement,
-.projects {
-  min-height: 80svh;
+.subtitle {
+  max-width: 760px;
+  margin-top: 34px;
+  color: rgba(245, 245, 240, 0.72);
+  font-size: clamp(20px, 2.2vw, 34px);
+  line-height: 1.16;
+}
+
+.intro {
+  min-height: 78svh;
   display: grid;
   align-content: center;
   gap: 30px;
-  padding: 28px;
+  padding: 120px 32px;
   border-top: 1px solid var(--line);
 }
 
-.statement h2,
-.projects h2 {
-  max-width: 1100px;
-  font-size: clamp(38px, 7vw, 96px);
-  font-weight: 500;
-  line-height: 0.96;
+.intro h2,
+.section-head h2,
+.contact h2 {
+  max-width: 1040px;
+  font-size: clamp(42px, 7vw, 104px);
+  font-weight: 540;
+  line-height: 0.95;
 }
 
-.systems {
+.panel-section {
+  padding: 120px 32px;
+  border-top: 1px solid var(--line);
+}
+
+.panel-section.dark {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.panel-section.dark .eyebrow {
+  color: rgba(8, 8, 8, 0.56);
+}
+
+.section-head {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--line);
+  gap: 26px;
+  margin-bottom: 68px;
 }
 
-.systems article {
-  min-height: 46svh;
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.panel {
+  min-height: 440px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 28px;
-  border-right: 1px solid var(--line);
+  background: #080808;
+  transition:
+    transform 220ms ease,
+    background 220ms ease,
+    color 220ms ease;
 }
 
-.systems article:last-child {
-  border-right: 0;
+.dark .panel {
+  background: var(--paper);
+  color: var(--ink);
 }
 
-.systems h3 {
-  max-width: 280px;
+.panel:hover {
+  transform: translate3d(var(--tilt-x, 0), calc(var(--tilt-y, 0) - 6px), 0);
+  background: #111;
+}
+
+.dark .panel:hover {
+  background: #fff;
+}
+
+.panel span {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.dark .panel span,
+.dark .panel p {
+  color: rgba(8, 8, 8, 0.56);
+}
+
+.panel h3 {
+  max-width: 360px;
   font-size: clamp(30px, 3.8vw, 58px);
-  font-weight: 500;
+  font-weight: 540;
   line-height: 0.98;
 }
 
+.panel p {
+  max-width: 360px;
+  color: rgba(245, 245, 240, 0.62);
+  font-size: 16px;
+  line-height: 1.46;
+}
+
 .contact {
-  min-height: 90svh;
+  min-height: 86svh;
   display: grid;
   align-content: end;
-  gap: 34px;
-  padding: 28px 28px 72px;
-  background: var(--ink);
-  color: var(--paper);
+  gap: 46px;
+  padding: 120px 32px 64px;
+  border-top: 1px solid var(--line);
 }
 
-.contact p {
-  max-width: 920px;
-  font-size: clamp(44px, 8vw, 108px);
-  font-weight: 500;
-  line-height: 0.94;
-}
-
-.contact a {
+.contact .cta {
   width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding-bottom: 3px;
   border-bottom: 1px solid currentColor;
-  font-size: 16px;
+  color: rgba(245, 245, 240, 0.8);
+  font-size: 18px;
+  transition: color 180ms ease, transform 180ms ease;
 }
 
-@media (max-width: 820px) {
-  .nav nav {
+.contact .cta:hover {
+  color: #fff;
+  transform: translateX(6px);
+}
+
+@media (max-width: 860px) {
+  .site-header {
+    padding: 20px;
+  }
+
+  .site-header nav {
     gap: 16px;
   }
 
-  .systems {
+  .hero,
+  .intro,
+  .panel-section,
+  .contact {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .panel-grid {
     grid-template-columns: 1fr;
   }
 
-  .systems article {
-    min-height: 34svh;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+  .panel {
+    min-height: 300px;
   }
 }
